@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { englishMeetingScenarios, meetingScenarios } from '../src/data/meetingScenarios'
 import { buildFollowUpBrief, confirmAllTasks, confirmTask, extractMeetingReview, toggleTaskComplete } from '../src/lib/meeting'
-import { resolveLocale } from '../src/lib/i18n'
+import { resolveLocale, resolveLocalePreference } from '../src/lib/i18n'
 
 describe('system language', () => {
   it('uses English for English browser languages and Chinese as the fallback', () => {
@@ -9,6 +9,11 @@ describe('system language', () => {
     expect(resolveLocale('en-GB')).toBe('en')
     expect(resolveLocale('zh-CN')).toBe('zh')
     expect(resolveLocale('ja-JP')).toBe('zh')
+  })
+
+  it('lets an explicit language choice override the system language', () => {
+    expect(resolveLocalePreference('en', 'zh-CN')).toBe('en')
+    expect(resolveLocalePreference(null, 'en-US')).toBe('en')
   })
 })
 

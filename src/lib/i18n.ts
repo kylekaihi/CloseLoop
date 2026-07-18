@@ -4,6 +4,10 @@ export function resolveLocale(language?: string): Locale {
   return language?.toLowerCase().startsWith('en') ? 'en' : 'zh'
 }
 
+export function resolveLocalePreference(preference: Locale | null, systemLanguage?: string): Locale {
+  return preference ?? resolveLocale(systemLanguage)
+}
+
 export const copy = {
   zh: {
     documentTitle: 'CloseLoop — 让会议继续向前', brandHome: 'CloseLoop 首页', headerNote: '让会议继续向前', hero: '别让会议，\n停在纪要里。', heroBody: 'CloseLoop 把一段混乱的讨论，变成清晰、经人确认、真正会被推进的下一步。',

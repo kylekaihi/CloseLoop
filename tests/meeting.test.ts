@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vitest'
-import { meetingScenarios } from '../src/data/meetingScenarios'
+import { englishMeetingScenarios, meetingScenarios } from '../src/data/meetingScenarios'
 import { buildFollowUpBrief, confirmAllTasks, confirmTask, extractMeetingReview, toggleTaskComplete } from '../src/lib/meeting'
+import { resolveLocale } from '../src/lib/i18n'
+
+describe('system language', () => {
+  it('uses English for English browser languages and Chinese as the fallback', () => {
+    expect(resolveLocale('en-US')).toBe('en')
+    expect(resolveLocale('en-GB')).toBe('en')
+    expect(resolveLocale('zh-CN')).toBe('zh')
+    expect(resolveLocale('ja-JP')).toBe('zh')
+  })
+})
 
 describe('meeting extraction', () => {
   it('returns no review for empty notes', () => {
@@ -23,6 +33,12 @@ describe('meeting extraction', () => {
     expect(incident.actionItems[0].title).toContain('数据库')
     expect(hiring.actionItems[0].title).toContain('职位描述')
     expect(new Set([pilot.decisions[0], incident.decisions[0], hiring.decisions[0]])).toHaveLength(3)
+  })
+
+  it('uses the active language scenario data for English meeting notes', () => {
+    const review = extractMeetingReview(englishMeetingScenarios[1].notes, englishMeetingScenarios)
+    expect(review.decisions[0]).toContain('connection-pool')
+    expect(review.actionItems[0].title).toContain('database monitoring')
   })
 })
 

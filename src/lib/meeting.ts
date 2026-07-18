@@ -12,10 +12,10 @@ export type MeetingReview = {
   actionItems: ActionItem[]
 }
 
-export function extractMeetingReview(notes: string): MeetingReview {
+export function extractMeetingReview(notes: string, scenarios = meetingScenarios): MeetingReview {
   if (!notes.trim()) return { decisions: [], actionItems: [] }
-  const matchedScenario = meetingScenarios.find((scenario) => notes.includes(scenario.notes.split('\n')[0]))
-  return structuredClone(matchedScenario?.review ?? meetingScenarios[0].review)
+  const matchedScenario = scenarios.find((scenario) => notes.includes(scenario.notes.split('\n')[0]))
+  return structuredClone(matchedScenario?.review ?? scenarios[0].review)
 }
 
 export function confirmTask(items: ActionItem[], id: string): ActionItem[] {
@@ -30,11 +30,11 @@ export function toggleTaskComplete(items: ActionItem[], id: string): ActionItem[
   return items.map((item) => (item.id === id ? { ...item, completed: !item.completed } : item))
 }
 
-export function buildFollowUpBrief(decisions: string[], items: ActionItem[]): string {
+export function buildFollowUpBrief(decisions: string[], items: ActionItem[], labels = { title: '会议跟进', decisions: '已确认决策', tasks: '已确认待办', noTasks: '暂无已确认待办', footer: '请各位在截止日前更新进展，如有风险请及时同步。' }): string {
   const confirmedItems = items.filter((item) => item.confirmed)
   const decisionLines = decisions.map((decision) => `- ${decision}`).join('\n')
   const taskLines = confirmedItems.map((item) => `- ${item.owner}｜${item.dueDate}｜${item.title}`).join('\n')
 
-  return `会议跟进\n\n已确认决策\n${decisionLines}\n\n已确认待办\n${taskLines || '- 暂无已确认待办'}\n\n请各位在截止日前更新进展，如有风险请及时同步。`
+  return `${labels.title}\n\n${labels.decisions}\n${decisionLines}\n\n${labels.tasks}\n${taskLines || `- ${labels.noTasks}`}\n\n${labels.footer}`
 }
 import { meetingScenarios } from '../data/meetingScenarios'

@@ -84,3 +84,57 @@ export const meetingScenarios: MeetingScenario[] = [
     },
   },
 ]
+
+export const englishMeetingScenarios: MeetingScenario[] = [
+  {
+    id: 'customer-pilot', title: 'Customer pilot kickoff', context: 'Product weekly · 6 people', duration: '28 min', accent: 'coral',
+    notes: `Product weekly — July 18
+
+Lina: The customer pilot must launch on time next week. We have confirmed Aster and Northstar as customers.
+Ming: I will prepare the onboarding flow and welcome email by Tuesday.
+Rain: Product needs to complete final testing for admin permissions by Wednesday.
+Lina: We decided not to build the Slack integration yet. During the pilot, we will use email notifications to protect the timeline.
+Ming: I will confirm Aster's admin list by Monday afternoon.
+Rain: I will assemble the pilot metrics dashboard for a Friday demo.`,
+    review: { decisions: ['Do not build the Slack integration yet; use email notifications during the pilot to protect the launch date.'], actionItems: [
+      { id: 'pilot-onboarding', title: 'Prepare the onboarding flow and welcome email', owner: 'Ming', dueDate: 'Tuesday', confirmed: false, completed: false },
+      { id: 'pilot-permissions', title: 'Complete final testing for admin permissions', owner: 'Rain', dueDate: 'Wednesday', confirmed: false, completed: false },
+      { id: 'pilot-admins', title: "Confirm Aster's administrator list", owner: 'Ming', dueDate: 'Monday afternoon', confirmed: false, completed: false },
+      { id: 'pilot-dashboard', title: 'Prepare and demo the pilot metrics dashboard', owner: 'Rain', dueDate: 'Friday', confirmed: false, completed: false },
+    ] },
+  },
+  {
+    id: 'incident-response', title: 'Production incident review', context: 'Engineering retrospective · 5 people', duration: '36 min', accent: 'blue',
+    notes: `Payment service incident review — July 18
+
+Zhou: Large numbers of timeouts started at 21:42 last night. The root cause was the database connection pool being exhausted during peak traffic.
+Ning: We decided to lower the connection pool alert threshold from 90% to 70% this week. The scaling plan moves to the next iteration.
+Zhou: I will update database monitoring and alert rules before the end of today.
+Qing: I will add a load test for pool exhaustion by tomorrow afternoon.
+Ning: I will prepare the incident brief for customer support and business teams by Monday.
+Qing: I will finish the technical design for automatic degradation by next Wednesday.`,
+    review: { decisions: ['Lower the database connection-pool alert threshold to 70% first; move the scaling plan to the next iteration.'], actionItems: [
+      { id: 'incident-alerts', title: 'Update database monitoring and connection-pool alert rules', owner: 'Zhou', dueDate: 'End of today', confirmed: false, completed: false },
+      { id: 'incident-load', title: 'Add a connection-pool exhaustion load test', owner: 'Qing', dueDate: 'Tomorrow afternoon', confirmed: false, completed: false },
+      { id: 'incident-brief', title: 'Send the incident brief to customer support and business teams', owner: 'Ning', dueDate: 'Monday', confirmed: false, completed: false },
+      { id: 'incident-fallback', title: 'Complete the automatic degradation technical design', owner: 'Qing', dueDate: 'Next Wednesday', confirmed: false, completed: false },
+    ] },
+  },
+  {
+    id: 'hiring-kickoff', title: 'Hiring plan kickoff', context: 'Hiring sync · 4 people', duration: '22 min', accent: 'violet',
+    notes: `AI product manager hiring kickoff — July 18
+
+Ran: The goal is for this role to start by the end of September. Candidates need zero-to-one AI product experience.
+Yue: We decided to prioritize candidates with B2B SaaS experience. LLM research experience is not a hard requirement.
+Ran: I will finalize the job description by noon tomorrow.
+Yue: I will prepare an initial list of 20 candidates by Wednesday.
+Jun: I will prepare interview questions and the scorecard by Thursday.
+Ran: First-round interviews start next Monday, with Jun and me attending.`,
+    review: { decisions: ['Prioritize candidates with B2B SaaS experience; LLM research experience is not a hard requirement.'], actionItems: [
+      { id: 'hiring-jd', title: 'Finalize the AI product manager job description', owner: 'Ran', dueDate: 'Tomorrow noon', confirmed: false, completed: false },
+      { id: 'hiring-pipeline', title: 'Build the initial list of 20 candidates', owner: 'Yue', dueDate: 'Wednesday', confirmed: false, completed: false },
+      { id: 'hiring-scorecard', title: 'Prepare interview questions and candidate scorecard', owner: 'Jun', dueDate: 'Thursday', confirmed: false, completed: false },
+      { id: 'hiring-interviews', title: 'Schedule and start first-round candidate interviews', owner: 'Ran / Jun', dueDate: 'Next Monday', confirmed: false, completed: false },
+    ] },
+  },
+]

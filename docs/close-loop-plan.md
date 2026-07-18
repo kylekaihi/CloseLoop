@@ -55,6 +55,14 @@ reviewable work and then into a lightweight follow-up tracker.
 - Dependencies: Tasks 1–4.
 - Files: `src/data/*`, `src/components/*`, `src/App.tsx`, `src/styles.css`, `tests/*`.
 
+### Task 6: Follow-up deliverable
+
+- Acceptance: The UI clearly exposes Agent progress and lets a presenter copy a
+  post-meeting brief that includes only human-confirmed tasks.
+- Verify: unit tests for summary content and browser confirmation/copy flow.
+- Dependencies: Task 5.
+- Files: `src/lib/*`, `src/components/*`, `src/App.tsx`, `src/styles.css`, `tests/*`.
+
 ## Checkpoints
 
 - After Task 1: unit tests and build pass.

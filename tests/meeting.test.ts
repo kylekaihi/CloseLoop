@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { meetingScenarios } from '../src/data/meetingScenarios'
-import { confirmAllTasks, confirmTask, extractMeetingReview, toggleTaskComplete } from '../src/lib/meeting'
+import { buildFollowUpBrief, confirmAllTasks, confirmTask, extractMeetingReview, toggleTaskComplete } from '../src/lib/meeting'
 
 describe('meeting extraction', () => {
   it('returns no review for empty notes', () => {
@@ -39,5 +39,25 @@ describe('task state', () => {
     const confirmed = confirmAllTasks(items)
     expect(confirmed.every((item) => item.confirmed)).toBe(true)
     expect(toggleTaskComplete(confirmed, 'pilot-dashboard').find((item) => item.id === 'pilot-dashboard')?.completed).toBe(true)
+  })
+})
+
+describe('follow-up brief', () => {
+  it('turns confirmed work into a ready-to-send summary', () => {
+    const review = extractMeetingReview(meetingScenarios[1].notes)
+    const brief = buildFollowUpBrief(review.decisions, confirmAllTasks(review.actionItems))
+
+    expect(brief).toContain('会议跟进')
+    expect(brief).toContain('降低数据库连接池告警阈值')
+    expect(brief).toContain('周航｜今天下班前｜更新数据库监控和连接池告警规则')
+    expect(brief).toContain('请各位在截止日前更新进展')
+  })
+
+  it('omits unconfirmed tasks from the follow-up brief', () => {
+    const review = extractMeetingReview(meetingScenarios[0].notes)
+    const brief = buildFollowUpBrief(review.decisions, confirmTask(review.actionItems, 'pilot-onboarding'))
+
+    expect(brief).toContain('准备 onboarding 流程和欢迎邮件')
+    expect(brief).not.toContain('确认 Aster 的管理员名单')
   })
 })

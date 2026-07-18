@@ -87,6 +87,8 @@ in `src/lib`. Use semantic controls, explicit labels, and keyboard-visible focus
   with owner and due date.
 - A user can confirm individual or all action items; confirmed items appear in a
   tracker and can be marked complete.
+- Confirmed work produces a ready-to-copy Chinese follow-up brief with decisions,
+  owners, and deadlines.
 - The app is responsive, keyboard-accessible for its main controls, builds, and
   has passing unit tests.
 

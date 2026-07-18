@@ -20,7 +20,7 @@ export const copy = {
     followUpTitle: '会议跟进', confirmedDecisions: '已确认决策', confirmedTasks: '已确认待办', noTasks: '暂无已确认待办', followUpFooter: '请各位在截止日前更新进展，如有风险请及时同步。',
   },
   en: {
-    documentTitle: 'CloseLoop — Turn meetings into momentum', brandHome: 'CloseLoop home', headerNote: 'Keep meetings moving', hero: 'Don’t let meetings\nstop at notes.', heroBody: 'CloseLoop turns a messy discussion into clear, human-confirmed next steps that actually move forward.',
+    documentTitle: 'CloseLoop — Turn meetings into momentum', brandHome: 'CloseLoop home', headerNote: 'Keep meetings moving', hero: "Don't let meetings\nstop at notes.", heroBody: 'CloseLoop turns a messy discussion into clear, human-confirmed next steps that actually move forward.',
     scenarioTitle: 'Choose a meeting scenario', scenarioBody: 'Each example includes different decisions, owners, and time constraints.',
     stages: ['Waiting for meeting notes', 'Ready to analyze', 'Follow-up ready to send', 'Waiting for human confirmation'], pulseSteps: ['Read notes', 'Extract decisions', 'Confirm commitments'], pulseLabel: 'CloseLoop Agent status',
     inputEyebrow: '01 · MEETING INPUT', inputTitle: 'What did the meeting say?', inputHint: 'Paste and edit supported', notesLabel: 'Meeting notes', placeholder: 'Paste meeting notes, a transcript, or your rough notes…', chineseNotes: 'Paste meeting notes to start', characters: 'characters', generate: 'Generate follow-up', regenerate: 'Regenerate follow-up',

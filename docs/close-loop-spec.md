@@ -16,6 +16,8 @@ account or external integration.
 - This is a desktop-first web application, with a usable mobile layout.
 - The first demo uses a deterministic local extraction engine and sample
   transcript, so it works without an API key or network access.
+- The demo library includes three distinct stories: customer pilot launch,
+  production incident review, and hiring kickoff.
 - AI/API integration, audio transcription, login, cloud persistence, and real
   email/calendar sends are explicitly out of scope for the MVP.
 
@@ -79,6 +81,8 @@ in `src/lib`. Use semantic controls, explicit labels, and keyboard-visible focus
 ## Success Criteria
 
 - A user can paste notes or load the included sample transcript.
+- A presenter can switch between three scenarios and follow an on-page
+  80-second demo script.
 - Generating follow-up shows decisions and at least three editable action items
   with owner and due date.
 - A user can confirm individual or all action items; confirmed items appear in a

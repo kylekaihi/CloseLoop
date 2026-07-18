@@ -4,18 +4,17 @@ type MeetingInputProps = {
   notes: string
   generated: boolean
   onChange: (value: string) => void
-  onLoadSample: () => void
   onGenerate: () => void
 }
 
-export function MeetingInput({ notes, generated, onChange, onLoadSample, onGenerate }: MeetingInputProps) {
+export function MeetingInput({ notes, generated, onChange, onGenerate }: MeetingInputProps) {
   return <section className="input-panel" aria-labelledby="meeting-title">
     <div className="section-heading">
       <div>
         <p className="eyebrow">01 · 会议输入</p>
         <h2 id="meeting-title">这场会说了什么？</h2>
       </div>
-      <button className="text-button" onClick={onLoadSample}>载入示例</button>
+      <span className="input-hint">支持粘贴与编辑</span>
     </div>
     <label className="sr-only" htmlFor="meeting-notes">会议记录</label>
     <textarea id="meeting-notes" value={notes} onChange={(event) => onChange(event.target.value)} placeholder="粘贴会议纪要、转写文本或你的速记…" />

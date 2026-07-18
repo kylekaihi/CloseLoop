@@ -47,6 +47,14 @@ reviewable work and then into a lightweight follow-up tracker.
 - Dependencies: Tasks 1–3.
 - Files: `src/components/*`, `src/styles.css`.
 
+### Task 5: Demo story library
+
+- Acceptance: Presenter can choose among three distinct meetings; each produces
+  scenario-specific decisions and tasks, with an on-page 80-second pitch guide.
+- Verify: scenario tests, desktop/mobile browser screenshots, and full core flow.
+- Dependencies: Tasks 1–4.
+- Files: `src/data/*`, `src/components/*`, `src/App.tsx`, `src/styles.css`, `tests/*`.
+
 ## Checkpoints
 
 - After Task 1: unit tests and build pass.

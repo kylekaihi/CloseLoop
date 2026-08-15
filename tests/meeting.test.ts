@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { englishMeetingScenarios, meetingScenarios } from '../src/data/meetingScenarios'
-import { buildFollowUpBrief, confirmAllTasks, confirmTask, extractMeetingReview, toggleTaskComplete } from '../src/lib/meeting'
+import { buildFollowUpBrief, confirmAllTasks, confirmTask, extractMeetingReview, toggleTaskComplete, unconfirmAllTasks, unconfirmTask } from '../src/lib/meeting'
 import { resolveLocale, resolveLocalePreference } from '../src/lib/i18n'
 
 describe('system language', () => {
@@ -20,6 +20,11 @@ describe('system language', () => {
 describe('meeting extraction', () => {
   it('returns no review for empty notes', () => {
     expect(extractMeetingReview('   ')).toEqual({ decisions: [], actionItems: [] })
+  })
+
+  it('returns an empty review instead of a silent fallback when notes match no scenario', () => {
+    const review = extractMeetingReview('这是一段完全无关的会议记录，没有任何示例标题。')
+    expect(review).toEqual({ decisions: [], actionItems: [] })
   })
 
   it('returns reviewable decisions and action items for notes', () => {
@@ -60,6 +65,18 @@ describe('task state', () => {
     const confirmed = confirmAllTasks(items)
     expect(confirmed.every((item) => item.confirmed)).toBe(true)
     expect(toggleTaskComplete(confirmed, 'pilot-dashboard').find((item) => item.id === 'pilot-dashboard')?.completed).toBe(true)
+  })
+
+  it('unconfirms a single task without changing others', () => {
+    const confirmed = confirmAllTasks(items)
+    const updated = unconfirmTask(confirmed, 'pilot-onboarding')
+    expect(updated.find((item) => item.id === 'pilot-onboarding')?.confirmed).toBe(false)
+    expect(updated.find((item) => item.id === 'pilot-permissions')?.confirmed).toBe(true)
+  })
+
+  it('unconfirms every task', () => {
+    const confirmed = confirmAllTasks(items)
+    expect(unconfirmAllTasks(confirmed).every((item) => !item.confirmed)).toBe(true)
   })
 })
 

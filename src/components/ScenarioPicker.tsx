@@ -11,7 +11,7 @@ type ScenarioPickerProps = {
 export function ScenarioPicker({ scenarios, selectedId, onSelect, copy }: ScenarioPickerProps) {
   return <section className="scenario-section" aria-labelledby="scenario-title">
     <div className="scenario-intro">
-      <p className="eyebrow">DEMO LIBRARY</p>
+      <p className="eyebrow">{copy.demoLibrary}</p>
       <h2 id="scenario-title">{copy.scenarioTitle}</h2><p>{copy.scenarioBody}</p>
     </div>
     <div className="scenario-list">

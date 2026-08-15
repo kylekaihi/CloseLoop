@@ -8,7 +8,7 @@ export function AgentPulse({ hasNotes, hasReview, confirmedCount, copy }: AgentP
   ]
 
   return <section className="agent-pulse" aria-label={copy.pulseLabel}>
-    <div><p className="eyebrow">AGENT STATUS</p><strong>{stage}</strong></div>
+    <div><p className="eyebrow">{copy.agentStatus}</p><strong>{stage}</strong></div>
     <ol>{steps.map((step, index) => <li className={step.done ? 'is-done' : ''} key={step.label}><span>{step.done ? '✓' : index + 1}</span>{step.label}</li>)}</ol>
   </section>
 }

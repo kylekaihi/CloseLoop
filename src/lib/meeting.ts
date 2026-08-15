@@ -1,3 +1,5 @@
+import { meetingScenarios } from '../data/meetingScenarios'
+
 export type ActionItem = {
   id: string
   title: string
@@ -15,7 +17,9 @@ export type MeetingReview = {
 export function extractMeetingReview(notes: string, scenarios = meetingScenarios): MeetingReview {
   if (!notes.trim()) return { decisions: [], actionItems: [] }
   const matchedScenario = scenarios.find((scenario) => notes.includes(scenario.notes.split('\n')[0]))
-  return structuredClone(matchedScenario?.review ?? scenarios[0].review)
+  // Return an empty review when nothing matches instead of silently reusing the
+  // first scenario, so users never see decisions/tasks unrelated to their input.
+  return structuredClone(matchedScenario?.review ?? { decisions: [], actionItems: [] })
 }
 
 export function confirmTask(items: ActionItem[], id: string): ActionItem[] {
@@ -24,6 +28,14 @@ export function confirmTask(items: ActionItem[], id: string): ActionItem[] {
 
 export function confirmAllTasks(items: ActionItem[]): ActionItem[] {
   return items.map((item) => ({ ...item, confirmed: true }))
+}
+
+export function unconfirmTask(items: ActionItem[], id: string): ActionItem[] {
+  return items.map((item) => (item.id === id ? { ...item, confirmed: false } : item))
+}
+
+export function unconfirmAllTasks(items: ActionItem[]): ActionItem[] {
+  return items.map((item) => ({ ...item, confirmed: false }))
 }
 
 export function toggleTaskComplete(items: ActionItem[], id: string): ActionItem[] {
@@ -37,4 +49,3 @@ export function buildFollowUpBrief(decisions: string[], items: ActionItem[], lab
 
   return `${labels.title}\n\n${labels.decisions}\n${decisionLines}\n\n${labels.tasks}\n${taskLines || `- ${labels.noTasks}`}\n\n${labels.footer}`
 }
-import { meetingScenarios } from '../data/meetingScenarios'

@@ -2,7 +2,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import App from '../src/App'
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  localStorage.clear()
+})
 
 // jsdom does not implement the Clipboard API; stub it so copy works in tests.
 Object.assign(navigator, {
@@ -45,5 +48,29 @@ describe('CloseLoop app flow', () => {
     const titleInput = screen.getByDisplayValue('Prepare the onboarding flow and welcome email')
     fireEvent.change(titleInput, { target: { value: 'Prepare the onboarding flow (updated)' } })
     expect(screen.getByDisplayValue('Prepare the onboarding flow (updated)')).toBeInTheDocument()
+  })
+
+  it('persists notes and confirmed tasks across a remount', () => {
+    const first = render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Customer pilot kickoff/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Generate follow-up' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm all' }))
+    first.unmount()
+
+    // A fresh mount should restore the confirmed tasks from localStorage.
+    render(<App />)
+    expect(screen.getByText('Prepare the onboarding flow and welcome email')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Copy meeting follow-up' })).toBeInTheDocument()
+  })
+
+  it('keeps notes and review when switching language', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Customer pilot kickoff/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Generate follow-up' }))
+
+    // Switch to Chinese; the notes and generated review should remain.
+    fireEvent.click(screen.getByRole('button', { name: '中' }))
+    expect((screen.getByLabelText('会议记录') as HTMLTextAreaElement).value).toContain('Product weekly')
+    expect(screen.getByText('确认下一步')).toBeInTheDocument()
   })
 })
